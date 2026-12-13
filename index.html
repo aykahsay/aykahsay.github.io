@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ambachow Ykalom Kahsay — Data Science student, machine learning researcher, and technology entrepreneur." />
+  <meta name="theme-color" content="#172b43" />
+  <title>Ambachow Ykalom Kahsay | Research & Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #172b43;
+      --ink-soft: #34465b;
+      --muted: #667487;
+      --paper: #f8f7f3;
+      --white: #fff;
+      --line: #e5e2da;
+      --gold: #a8874e;
+      --gold-pale: #f0e9dc;
+      --blue-pale: #eaf0f5;
+      --serif: "Libre Baskerville", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(248,247,243,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(229,226,218,.9); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--ink-soft); font-size: .82rem; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { border: 1px solid var(--ink); padding: 9px 15px; border-radius: 3px; font-size: .8rem; }
+    .menu-btn { display: none; background: none; border: 0; color: var(--ink); font-size: 1.5rem; cursor: pointer; }
+    .hero { background: var(--ink); color: white; position: relative; overflow: hidden; }
+    .hero:after { content: ""; position: absolute; width: 560px; height: 560px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; right: -120px; top: -210px; box-shadow: 0 0 0 65px rgba(255,255,255,.025), 0 0 0 130px rgba(255,255,255,.02); }
+    .hero-inner { position: relative; z-index: 1; padding: 112px 0 100px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 70px; align-items: center; }
+    .eyebrow { color: #c9b58f; text-transform: uppercase; letter-spacing: .17em; font-size: .69rem; font-weight: 700; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { font: 400 clamp(2.55rem, 5.5vw, 4.75rem)/1.17 var(--serif); letter-spacing: -.055em; margin: 22px 0 22px; max-width: 780px; }
+    .hero-lede { color: #d2dbe4; font-size: 1.04rem; max-width: 630px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 19px; border-radius: 3px; font-weight: 600; font-size: .84rem; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: #f8f7f3; color: var(--ink); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.42); color: white; }
+    .hero-note { border-left: 1px solid rgba(201,181,143,.7); padding: 8px 0 8px 25px; color: #cbd5df; font-size: .83rem; }
+    .hero-note strong { display: block; color: white; font: 400 1.35rem var(--serif); margin-bottom: 5px; }
+    .hero-note p { margin-bottom: 23px; }
+    .hero-note p:last-child { margin-bottom: 0; }
+    .section { padding: 92px 0; }
+    .section.white { background: var(--white); }
+    .section-head { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; margin-bottom: 44px; align-items: start; }
+    .section-kicker { color: var(--gold); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    h2 { font: 400 clamp(1.9rem, 3vw, 2.75rem)/1.3 var(--serif); letter-spacing: -.045em; margin: 10px 0 14px; }
+    .section-intro { color: var(--muted); max-width: 680px; margin: 13px 0 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 72px; }
+    .about-copy p { color: var(--ink-soft); }
+    .quote { border-left: 3px solid var(--gold); padding: 4px 0 4px 22px; margin: 28px 0; font: italic 1.12rem/1.7 var(--serif); color: var(--ink); }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact { padding: 20px; background: var(--paper); border: 1px solid var(--line); min-height: 112px; }
+    .fact strong { display: block; font: 400 1.55rem var(--serif); color: var(--ink); margin-bottom: 4px; }
+    .fact span { color: var(--muted); font-size: .78rem; }
+    .interest-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .interest { padding: 24px; border: 1px solid var(--line); background: white; min-height: 165px; }
+    .interest .num { color: var(--gold); font-size: .72rem; letter-spacing: .12em; font-weight: 700; }
+    .interest h3 { font: 400 1.1rem/1.45 var(--serif); margin: 17px 0 8px; }
+    .interest p { color: var(--muted); font-size: .83rem; margin: 0; }
+    .projects { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project { background: white; border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; min-height: 300px; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .tag { color: #765d32; background: var(--gold-pale); padding: 5px 9px; font-size: .68rem; font-weight: 700; letter-spacing: .04em; }
+    .project h3 { font: 400 1.35rem/1.4 var(--serif); margin: 22px 0 10px; }
+    .project p { color: var(--muted); font-size: .87rem; }
+    .project ul { padding-left: 18px; margin: 3px 0 18px; color: var(--ink-soft); font-size: .81rem; }
+    .project-link { margin-top: auto; color: var(--gold); font-size: .8rem; font-weight: 700; }
+    .experience-list { border-top: 1px solid var(--line); }
+    .experience { display: grid; grid-template-columns: 190px 1fr; gap: 42px; padding: 27px 0; border-bottom: 1px solid var(--line); }
+    .date { color: var(--gold); font-size: .76rem; font-weight: 700; letter-spacing: .05em; }
+    .experience h3 { font: 400 1.12rem var(--serif); margin: 0 0 5px; }
+    .experience .org { color: var(--muted); font-size: .82rem; margin-bottom: 9px; }
+    .experience p { color: var(--ink-soft); font-size: .85rem; margin: 0; }
+    .impact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .impact { background: var(--ink); color: white; padding: 27px; min-height: 200px; }
+    .impact small { color: #c9b58f; text-transform: uppercase; letter-spacing: .13em; font-size: .66rem; font-weight: 700; }
+    .impact h3 { font: 400 1.17rem/1.45 var(--serif); margin: 18px 0 10px; }
+    .impact p { color: #cbd5df; font-size: .82rem; margin: 0; }
+    .education { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .edu-card { padding: 27px; background: var(--paper); border: 1px solid var(--line); }
+    .edu-card h3 { font: 400 1.18rem var(--serif); margin: 0 0 7px; }
+    .edu-card p { color: var(--muted); font-size: .83rem; margin: 0 0 12px; }
+    .edu-card .highlight { color: var(--gold); font-size: .78rem; font-weight: 700; }
+    .contact { background: var(--ink); color: white; }
+    .contact .section-kicker { color: #c9b58f; }
+    .contact h2 { max-width: 650px; }
+    .contact p { color: #cbd5df; max-width: 630px; }
+    .contact-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .contact-grid a { border: 1px solid rgba(255,255,255,.3); padding: 11px 15px; border-radius: 3px; color: white; font-size: .82rem; }
+    .contact-grid a:hover { background: rgba(255,255,255,.1); }
+    footer { background: #102035; color: #9eacbb; padding: 22px 0; font-size: .74rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-inner a { color: #d7dfE7; }
+    @media (max-width: 850px) {
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 24px 24px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      .hero-inner { grid-template-columns: 1fr; gap: 42px; padding: 82px 0 76px; }
+      .hero-note { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .hero-note p { margin: 0; }
+      .section-head, .about-grid { grid-template-columns: 1fr; gap: 15px; }
+      .interest-grid { grid-template-columns: repeat(2,1fr); }
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: min(100% - 34px, var(--max)); }
+      .section { padding: 68px 0; }
+      .hero-inner { padding: 70px 0 62px; }
+      .hero-note { grid-template-columns: 1fr; }
+      .interest-grid, .projects, .impact-grid, .education, .facts { grid-template-columns: 1fr; }
+      .experience { grid-template-columns: 1fr; gap: 8px; }
+      h1 { font-size: 2.6rem; }
+      .section-head { margin-bottom: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">AK<span>.</span></a>
+      <button class="menu-btn" aria-label="Open navigation" aria-expanded="false" id="menuBtn">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#impact">Leadership</a><a href="#education">Education</a>
+        <a class="nav-cta" href="#contact">Get in touch ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">Data Science · Machine Learning · Research</div>
+          <h1>Building intelligent systems that learn, adapt, and generalise.</h1>
+          <p class="hero-lede">I am Ambachow Ykalom Kahsay, a Data Science and Analytics student, machine learning researcher, and technology entrepreneur interested in the mathematical foundations of intelligent systems and their potential to address meaningful challenges.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#projects">Explore my work <span>↗</span></a>
+            <a class="btn btn-outline" href="mailto:YOUR_EMAIL@example.com">Contact me</a>
+          </div>
+        </div>
+        <aside class="hero-note">
+          <div><strong>Research direction</strong><p>Continual learning, Bayesian methods, optimisation, and adaptive intelligence.</p></div>
+          <div><strong>Based in</strong><p>Nairobi, Kenya<br>Working across research, engineering, and social impact.</p></div>
+          <div><strong>Academic home</strong><p>USIU-Africa<br>B.Sc. Data Science & Analytics, 2023–2027</p></div>
+          <div><strong>Current focus</strong><p>Developing machine learning systems that remain reliable as data and tasks change.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section white" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">01 / About</div><h2>A foundation in mathematics. A focus on intelligent systems.</h2></div>
+          <p class="section-intro">My work sits at the intersection of mathematical reasoning, machine learning research, and practical engineering. I am especially interested in understanding not only how models perform, but why they learn, generalise, and adapt.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I am pursuing a B.Sc. in Data Science and Analytics at the United States International University–Africa, where I have maintained a strong academic record and been named to the Dean’s List each semester. I am a Mastercard Foundation Scholar and was recognised as the Best Male Undergraduate Student in the School of Science and Technology at the 2025 USIU-Africa Gala Awards.</p>
+            <p>My academic interests are grounded in mathematics, probability, statistics, and optimisation. Through research and project work, I have explored continual learning, Bayesian neural networks, low-resource machine translation, and climate-informed agricultural forecasting.</p>
+            <div class="quote">I want to contribute to the development of intelligent systems that can learn continuously, adapt responsibly, and create value in contexts that have historically been underrepresented in AI research.</div>
+            <p>My longer-term ambition is to pursue doctoral research in continual learning and adaptive systems, while contributing to AI research, teaching, and capacity-building in East Africa.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><strong>3.963/4.000</strong><span>CGPA · latest CV figure</span></div>
+            <div class="fact"><strong>2023–2027</strong><span>B.Sc. Data Science & Analytics</span></div>
+            <div class="fact"><strong>Every semester</strong><span>Dean’s List recognition</span></div>
+            <div class="fact"><strong>2025</strong><span>Best Male Undergraduate Student, School of Science & Technology</span></div>
+            <div class="fact"><strong>Research</strong><span>Continual learning and probabilistic ML</span></div>
+            <div class="fact"><strong>Impact</strong><span>Technology, education, and agriculture</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">02 / Research</div><h2>Questions that guide my work.</h2></div>
+          <p class="section-intro">I am drawn to research that strengthens the foundations of machine learning and helps models operate reliably in changing, data-constrained environments.</p>
+        </div>
+        <div class="interest-grid">
+          <article class="interest"><span class="num">01</span><h3>Continual Learning</h3><p>How can models acquire new knowledge without catastrophically forgetting what they have already learned?</p></article>
+          <article class="interest"><span class="num">02</span><h3>Bayesian Neural Networks</h3><p>Representing uncertainty in neural models and improving the reliability of their predictions.</p></article>
+          <article class="interest"><span class="num">03</span><h3>Variational Inference</h3><p>Approximate inference methods for probabilistic models and uncertainty-aware learning.</p></article>
+          <article class="interest"><span class="num">04</span><h3>Optimisation & Learning Theory</h3><p>Understanding the mathematical principles that shape training dynamics, convergence, and generalisation.</p></article>
+          <article class="interest"><span class="num">05</span><h3>Low-resource NLP</h3><p>Building language technologies for communities and languages that are underrepresented in digital resources.</p></article>
+          <article class="interest"><span class="num">06</span><h3>Spatiotemporal & Probabilistic Forecasting</h3><p>Learning patterns in environmental and time-series data to support decisions under uncertainty.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">03 / Selected work</div><h2>Research translated into working systems.</h2></div>
+          <p class="section-intro">A selection of research and engineering projects spanning adaptive learning, language technology, climate intelligence, and retrieval-augmented systems.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top"><span class="tag">CONTINUAL LEARNING</span><span class="date">iCog Labs · 2026</span></div>
+            <h3>Bayesian Continual Learning</h3>
+            <p>Research internship with the Continual Learning Team, investigating Bayesian neural networks and variational inference in task-incremental learning.</p>
+            <ul><li>Compared Bayesian approaches with Elastic Weight Consolidation.</li><li>Worked with Permuted MNIST and Split CIFAR-100.</li><li>Studied retention, backward transfer, and predictive uncertainty calibration.</li></ul>
+            <a class="project-link" href="https://github.com/aykahsay" target="_blank" rel="noreferrer">Research code and profile ↗</a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="tag">LOW-RESOURCE NLP</span><span class="date">USIU-Africa</span></div>
+            <h3>English–Ekegusii Machine Translation</h3>
+            <p>Contributed to a low-resource translation project focused on making health and civic public-service announcements more accessible to Ekegusii speakers.</p>
+            <ul><li>Designed the data pipeline for a multilingual corpus.</li><li>Contributed to LoRA fine-tuning of NLLB-200.</li><li>Explored domain adaptation and staged training for PSA translation.</li></ul>
+            <a class="project-link" href="https://huggingface.co/aykgeh" target="_blank" rel="noreferrer">Hugging Face profile ↗</a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="tag">CLIMATE AI</span><span class="date">AgriMinds · 2026–</span></div>
+            <h3>Climate-informed Agricultural Intelligence</h3>
+            <p>Co-founded AgriMinds and helped develop Chockye, an early-warning and crop recommendation MVP for smallholders in the Choke Mountain Watershed.</p>
+            <ul><li>Worked with ERA5 and NOAA climate data from 1990–2025.</li><li>Developed a CNN–LSTM–Fourier forecasting approach.</li><li>Used leakage-safe walk-forward validation and evaluated forecast performance against baselines.</li></ul>
+            <a class="project-link" href="https://github.com/aykahsay" target="_blank" rel="noreferrer">Explore GitHub ↗</a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="tag">RETRIEVAL & AGENTS</span><span class="date">Independent project</span></div>
+            <h3>Multi-agent Research Assistant</h3>
+            <p>A local research assistant workflow designed to coordinate document planning, drafting, and claim checking over a collection of research PDFs.</p>
+            <ul><li>Planner, Writer, and ClaimChecker agent roles.</li><li>Chroma vector database and sentence-transformer embeddings.</li><li>Local inference using Ollama.</li></ul>
+            <a class="project-link" href="https://github.com/aykahsay/multi_agent_research" target="_blank" rel="noreferrer">View project on GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">04 / Experience</div><h2>Research, engineering, and practice.</h2></div>
+          <p class="section-intro">I value work that combines technical depth with collaboration, careful evaluation, and an understanding of the people who use the resulting systems.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience"><div class="date">SEP – NOV 2026</div><div><h3>Machine Learning Research Intern</h3><div class="org">iCog Labs · Continual Learning Team</div><p>Investigated task-incremental continual learning using Bayesian neural networks and variational inference, comparing approaches with regularisation-based baselines and evaluating knowledge retention and uncertainty.</p></div></article>
+          <article class="experience"><div class="date">OCT 2026 – PRESENT</div><div><h3>Co-Founder & ML Engineer / Data Analyst</h3><div class="org">AgriMinds · Agriculture Collaborative AI Studio Challenge</div><p>Helped develop climate-informed drought early-warning and crop recommendation capabilities for smallholder agriculture, combining environmental data, forecasting, and applied machine learning.</p></div></article>
+          <article class="experience"><div class="date">AUG 2026 – PRESENT</div><div><h3>Chair</h3><div class="org">USIU Mathematics Club</div><p>Leading student engagement around mathematical foundations of machine learning through workshops, seminars, and collaborations.</p></div></article>
+          <article class="experience"><div class="date">JAN 2024 – AUG 2026</div><div><h3>Mathematics Peer Tutor</h3><div class="org">PACS · USIU-Africa</div><p>Supported fellow students in developing confidence and understanding in mathematics through peer learning and academic support.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="impact">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">05 / Leadership & impact</div><h2>Technology should expand opportunity.</h2></div>
+          <p class="section-intro">Alongside research and engineering, I work on initiatives that widen access to education, strengthen communities, and create practical opportunities through technology and enterprise.</p>
+        </div>
+        <div class="impact-grid">
+          <article class="impact"><small>Education & connectivity</small><h3>Agbe Digital Bridge Project</h3><p>Co-led a Mastercard Foundation Scholars Community Action Project at Agbe Comprehensive Secondary School, supporting digital access for approximately 1,300 students annually.</p></article>
+          <article class="impact"><small>Digital inclusion</small><h3>TEAN</h3><p>Co-founded an initiative focused on refurbishing donated computers and supporting access to digital learning in post-conflict schools.</p></article>
+          <article class="impact"><small>Social enterprise</small><h3>Adey Grain Mill</h3><p>Founded a rural grain-milling and food-fortification venture, recognised through the Resolution Project Mastercard Foundation Autumn 2026 Social Venture Challenge.</p></article>
+        </div>
+        <p class="section-intro" style="margin-top:22px">AgriMinds was named First Runner-Up in the Agriculture Collaborative AI Studio Challenge and received an ETB 550,000 piloting grant.</p>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">06 / Education & recognition</div><h2>Learning as a lifelong practice.</h2></div>
+          <p class="section-intro">A strong foundation in mathematical and statistical thinking informs my approach to machine learning, research, and engineering.</p>
+        </div>
+        <div class="education">
+          <article class="edu-card"><h3>B.Sc. Data Science & Analytics</h3><p>United States International University–Africa · 2023–2027</p><div class="highlight">CGPA: 3.963 / 4.000 · Mastercard Foundation Scholar</div></article>
+          <article class="edu-card"><h3>Academic recognition</h3><p>Dean’s List every semester; Best Male Undergraduate Student, School of Science & Technology, 2025 USIU-Africa Gala Awards; Outstanding Undergraduate Student, USIU-Africa Yearbook 2025.</p><div class="highlight">Academic excellence & leadership</div></article>
+        </div>
+        <div style="margin-top:22px;color:var(--muted);font-size:.85rem"><strong style="color:var(--ink)">Selected coursework:</strong> Linear Algebra, Calculus, Differential Equations, Numerical Analysis, Optimisation Techniques, Probability and Statistics, Statistical Inference, Bayesian Inference and Decision Theory, Stochastic Processes, Multivariate Statistical Analysis, Machine Learning, Deep Learning and Computer Vision, Natural Language Processing, and Data Structures & Algorithms.</div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="section-kicker">07 / Contact</div>
+        <h2>Interested in research, collaboration, or building something meaningful?</h2>
+        <p>I welcome conversations with researchers, academic institutions, mission-driven organisations, and teams working on thoughtful applications of machine learning.</p>
+        <div class="contact-grid">
+          <a href="mailto:YOUR_EMAIL@example.com">Email ↗</a>
+          <a href="https://www.linkedin.com/in/ambachowkahsay/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/aykahsay" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://huggingface.co/aykgeh" target="_blank" rel="noreferrer">Hugging Face ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>© <span id="year"></span> Ambachow Ykalom Kahsay. All rights reserved.</span><span>Designed around curiosity, mathematics, and impact.</span></div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
